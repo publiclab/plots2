@@ -1,3 +1,6 @@
+def next?
+  File.basename(__FILE__) == "Gemfile.next"
+end
 source 'https://rubygems.org'
 ruby '2.7.3'
 
@@ -7,7 +10,7 @@ git_source(:github) do |repo_name|
 end
 
 gem 'activerecord-session_store'
-gem "authlogic", "4.4.2"
+gem "authlogic", next? ? "~> 5.2.0" : "4.4.2"
 gem 'authlogic-oid'
 gem "composite_primary_keys"
 gem 'figaro' # To easily test OAuth providers in the development mode
@@ -29,13 +32,14 @@ gem "i18n-js", ">= 3.0.0.rc11"
 gem 'impressionist'
 gem 'jbuilder', '~> 2.11'
 gem 'jquery-rails'
-gem 'mocha', '~> 1.14'
+gem 'mocha', next? ? '~> 2.1' : '~> 1.14'
+gem 'minitest', '5.16.3' # 5.19+ removes the MiniTest constant used by mocha 1.x and minitest-reporters 1.5
 gem 'mimemagic', '~> 0.3.10'
 gem 'mustermann' , '3.0.0'
 gem 'omniauth', '~> 1.9'
 gem 'omniauth-facebook', '~> 9.0'
 gem 'omniauth-github', '~> 1.4'
-gem 'omniauth-google-oauth2'
+gem 'omniauth-google-oauth2', '~> 0.8.1'
 gem 'omniauth-twitter'
 gem "paperclip", "~> 6.1.0"
 gem 'passenger'
@@ -43,10 +47,10 @@ gem "php-serialize", :require => "php_serialize"
 gem 'rack-cors', :require => 'rack/cors'
 gem "rack-openid"
 gem "rack-test", "2.0.2"
-gem 'rails', '5.2.8.1'
+gem 'rails', next? ? '~> 6.0.6' : '5.2.8.1'
 gem 'rails-controller-testing'
-gem 'rails-dom-testing'
-gem 'rails-i18n', '~> 5.1.3'
+gem 'rails-dom-testing', '2.0.3' # 2.1+ collapses whitespace in assert_select text, breaking exact-text assertions
+gem 'rails-i18n', next? ? '~> 6.0.0' : '~> 5.1.3'
 gem 'rails_autolink'
 gem 'rb-readline'
 gem 'rdiscount', '~> 2.2'
@@ -56,12 +60,12 @@ gem 'responders', '~> 3.0'
 gem 'rubocop', '~> 1.33.0', require: false
 gem "ruby-openid", :require => "openid"
 gem 'sanitize'
-gem 'sentry-ruby'
-gem 'sentry-rails'
-gem 'sentry-resque'
-gem 'sentry-sidekiq'
-gem 'sentry-delayed_job'
-gem 'sidekiq'
+gem 'sentry-ruby', '~> 5.4.0'
+gem 'sentry-rails', '~> 5.4'
+gem 'sentry-resque', '~> 5.4.0'
+gem 'sentry-sidekiq', '~> 5.4.0'
+gem 'sentry-delayed_job', '~> 5.4'
+gem 'sidekiq', '~> 6.5.6'
 gem 'skylight' # performance tracking via skylight.io
 gem 'turbolinks', '~> 5'
 gem 'tzinfo-data', platforms: %i(mingw mswin x64_mingw jruby)
@@ -123,7 +127,7 @@ group :test, :development do
   gem 'jasmine-jquery-rails'
   gem 'jasmine-rails'
   gem 'json_expressions'
-  gem 'minitest-reporters', '~> 1.5.0'
+  gem 'minitest-reporters', next? ? '~> 1.6' : '~> 1.5.0'
   gem 'openssl', '~> 3.0.0'
   gem 'phantomjs'
   gem 'puma', '~> 5.6'
@@ -146,3 +150,12 @@ end
 group :production do
   gem "scrypt", "~> 3"
 end
+gem "next_rails"
+
+# Rails < 7.1 breaks with concurrent-ruby >= 1.3.5 (Logger constant)
+gem "concurrent-ruby", "1.3.4"
+
+# keep sanitizer behaviour of Rails 5.2 during the 6.0 hop
+gem 'rails-html-sanitizer', '~> 1.4.3'
+gem 'loofah', '~> 2.18.0'
+gem 'nokogiri', '~> 1.13.9'

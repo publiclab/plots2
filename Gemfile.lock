@@ -99,7 +99,7 @@ GEM
     coffee-script-source (1.12.2)
     composite_primary_keys (11.3.1)
       activerecord (~> 5.2.4)
-    concurrent-ruby (1.1.10)
+    concurrent-ruby (1.3.4)
     connection_pool (2.2.5)
     crack (0.4.5)
       rexml
@@ -278,7 +278,7 @@ GEM
     http_accept_language (2.1.1)
     http_parser.rb (0.6.0)
     httpclient (2.8.3)
-    i18n (1.12.0)
+    i18n (1.14.8)
       concurrent-ruby (~> 1.0)
     i18n-js (3.8.0)
       i18n (>= 0.6.6)
@@ -339,7 +339,7 @@ GEM
       nokogiri (~> 1)
       rake
     mini_mime (1.1.2)
-    mini_portile2 (2.8.0)
+    mini_portile2 (2.8.9)
     minitest (5.16.3)
     minitest-reporters (1.5.0)
       ansi
@@ -358,9 +358,10 @@ GEM
     mysql2 (0.5.4)
     naught (1.1.0)
     netrc (0.11.0)
+    next_rails (1.7.0)
     nifty-generators (0.4.6)
     nio4r (2.5.8)
-    nokogiri (1.13.9)
+    nokogiri (1.13.10)
       mini_portile2 (~> 2.8.0)
       racc (~> 1.4)
     nokogumbo (2.0.5)
@@ -421,7 +422,7 @@ GEM
     public_suffix (5.0.0)
     puma (5.6.5)
       nio4r (~> 2.0)
-    racc (1.6.0)
+    racc (1.8.1)
     rack (2.2.4)
     rack-accept (0.4.5)
       rack (>= 0.4)
@@ -579,10 +580,8 @@ GEM
       sentry-ruby (~> 5.4.1)
     sentry-ruby (5.4.2)
       concurrent-ruby (~> 1.0, >= 1.0.2)
-    sentry-ruby-core (5.3.1)
-      concurrent-ruby
-    sentry-sidekiq (5.3.1)
-      sentry-ruby-core (~> 5.3.1)
+    sentry-sidekiq (5.4.2)
+      sentry-ruby (~> 5.4.2)
       sidekiq (>= 3.0)
     sidekiq (6.5.6)
       connection_pool (>= 2.2.5)
@@ -642,7 +641,7 @@ GEM
       multipart-post (~> 2.0)
       naught (~> 1.0)
       simple_oauth (~> 0.3.0)
-    tzinfo (1.2.10)
+    tzinfo (1.2.11)
       thread_safe (~> 0.1)
     uber (0.1.0)
     unf (0.1.4)
@@ -690,6 +689,7 @@ DEPENDENCIES
   codecov
   coffee-rails (~> 5.0.0)
   composite_primary_keys
+  concurrent-ruby (= 1.3.4)
   critical-path-css-rails (~> 4.1.1)
   execjs
   figaro
@@ -723,17 +723,21 @@ DEPENDENCIES
   letter_opener
   listen (~> 3.7.1)
   loadcss-rails (~> 2.0.1)
+  loofah (~> 2.18.0)
   mailman
   mimemagic (~> 0.3.10)
+  minitest (= 5.16.3)
   minitest-reporters (~> 1.5.0)
   mocha (~> 1.14)
   mustermann (= 3.0.0)
   mysql2 (>= 0.4.4)
+  next_rails
   nifty-generators
+  nokogiri (~> 1.13.9)
   omniauth (~> 1.9)
   omniauth-facebook (~> 9.0)
   omniauth-github (~> 1.4)
-  omniauth-google-oauth2
+  omniauth-google-oauth2 (~> 0.8.1)
   omniauth-twitter
   openssl (~> 3.0.0)
   pagy (>= 3.8.3)
@@ -748,7 +752,8 @@ DEPENDENCIES
   rack-test (= 2.0.2)
   rails (= 5.2.8.1)
   rails-controller-testing
-  rails-dom-testing
+  rails-dom-testing (= 2.0.3)
+  rails-html-sanitizer (~> 1.4.3)
   rails-i18n (~> 5.1.3)
   rails-perftest
   rails_autolink
@@ -771,12 +776,12 @@ DEPENDENCIES
   sassc-rails
   scrypt (~> 3)
   selenium-webdriver (~> 4.2.1)
-  sentry-delayed_job
-  sentry-rails
-  sentry-resque
-  sentry-ruby
-  sentry-sidekiq
-  sidekiq
+  sentry-delayed_job (~> 5.4)
+  sentry-rails (~> 5.4)
+  sentry-resque (~> 5.4.0)
+  sentry-ruby (~> 5.4.0)
+  sentry-sidekiq (~> 5.4.0)
+  sidekiq (~> 6.5.6)
   simplecov
   skylight
   sqlite3 (~> 1.5.3)

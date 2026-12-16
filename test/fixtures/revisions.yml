@@ -1,4 +1,5 @@
 one:
+  timestamp: 0
   nid: 1
   uid: 1
   title: Canon A1200 IR conversion at PLOTS Barnraising at LUMCON
@@ -37,12 +38,14 @@ about_rev_4:
   body: All about Public Lab
 
 three:
+  timestamp: 0
   nid: 3
   uid: 3
   title: Hot stuff I'm selling
   body: Get it while it lasts!
 
 organizers:
+  timestamp: 0
   nid: 5
   uid: 1
   title: Organizers
@@ -89,60 +92,70 @@ first_timer_note:
   body: I'm new here -- whoa!
 
 question:
+  timestamp: 0
   nid: 8
   uid: 2
   title: How to use a Spectrometer
   body: Spectrometer Question
 
 place:
+  timestamp: 0
   nid: 7
   uid: 1
   title: Chicago
   body: Chicago chapter
 
 question2:
+  timestamp: 0
   nid: 9
   uid: 2
   title: How to ask a question
   body: Some sample text
 
 first_timer_question:
+  timestamp: 0
   nid: 10
   uid: 7
   title: A first timer question
   body: First timer question
 
 wiki_page:
+  timestamp: 0
   nid: 11
   uid: 1
   title: Wiki page title
   body: this wiki has a differnt title and path
 
 map:
+  timestamp: 0
   nid: 12
   uid: 1
   title: A map page
   body: This is a map
 
 blog:
+  timestamp: 0
   nid: 13
   uid: 2
   title: Blog post
   body: Introducing the Public Lab Blog!
 
 question3:
+  timestamp: 0
   nid: 15
   uid: 9
   title: "Question by a moderated user"
   body: I have a question but I'm moderated.
 
 moderated_user_note:
+  timestamp: 0
   nid: 16
   uid: 9
   title: "Note by a moderated user"
   body: I have a note to share but I'm moderated.
 
 upgrade:
+  timestamp: 0
   nid: 18
   uid: 10
   title: "Note by a test user"
@@ -156,12 +169,14 @@ fixture:
   timestamp: <%= (Time.now - 1.week).to_i %>
 
 method:
+  timestamp: 0
   nid: 20
   uid: 1
   title: "Method page"
   body: "[activities:spectrometer]"
 
 draft:
+  timestamp: 0
   nid: 21
   uid: 2
   title: "Draft note"
@@ -410,7 +425,7 @@ hashtag_four:
     Here is a #1234
     # Heading 2
     Here is another #hashtag
-  timestamp: "/notes/bob/12-30-2020/ignores-pure-numbers"
+  timestamp: 1609286400
   status: 1
 
 # /test/unit/revision_test.rb
