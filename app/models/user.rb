@@ -7,7 +7,7 @@ class UniqueUsernameValidator < ActiveModel::Validator
 end
 
 # Overwrites authlogic username regex to allow one character usernames
-Authlogic::Regex::LOGIN = /\A[A-Za-z\d_\-]*\z/
+PUBLICLAB_LOGIN_REGEX = /\A[A-Za-z\d_\-]*\z/
 
 class User < ActiveRecord::Base
   extend Utils
@@ -33,9 +33,33 @@ class User < ActiveRecord::Base
 
   attr_readonly :username
 
+  # Authlogic 5 dropped its built-in email format validation; same regex Authlogic 4 used.
+  PUBLICLAB_EMAIL_REGEX = /\A[A-Z0-9_.&%+\-']+@(?:[A-Z0-9\-]+\.)+(?:[A-Z]{2,25})\z/i
+  validates :email, format: { with: PUBLICLAB_EMAIL_REGEX, message: I18n.t('error_messages.email_invalid', default: 'should look like an email address.') }, allow_blank: true
+
+  # Authlogic 5 no longer defines password_confirmation nor validates it; restore both with Rails (harmless on Authlogic 4).
+  attr_accessor :password_confirmation unless instance_methods.include?(:password_confirmation=)
+  validates :password, confirmation: true, if: -> { password_confirmation.present? }
+
   acts_as_authentic do |c|
     c.crypto_provider = Authlogic::CryptoProviders::Sha512
-    c.validates_format_of_login_field_options = { with: Authlogic::Regex::LOGIN, message: I18n.t('error_messages.login_invalid', default: "can only consist of alphabets, numbers, underscore '_', and hyphen '-'.") }
+    # Authlogic 5 removed validates_format_of_login_field_options; keep the Authlogic 4 option, add a Rails validation on 5.x
+    if Gem.loaded_specs['authlogic'].version < Gem::Version.new('5')
+      c.validates_format_of_login_field_options = { with: PUBLICLAB_LOGIN_REGEX, message: I18n.t('error_messages.login_invalid', default: "can only consist of alphabets, numbers, underscore '_', and hyphen '-'.") }
+    end
+  end
+  if Gem.loaded_specs['authlogic'].version >= Gem::Version.new('5')
+    validates :username, format: { with: PUBLICLAB_LOGIN_REGEX, message: I18n.t('error_messages.login_invalid', default: "can only consist of alphabets, numbers, underscore '_', and hyphen '-'.") }, allow_blank: true
+  end
+
+  # Authlogic 5 also dropped the default length/uniqueness validations of Authlogic 4; restore them only when running Authlogic >= 5.
+  if Gem.loaded_specs['authlogic'].version >= Gem::Version.new('5')
+    validates :username, length: { minimum: 3, maximum: 100 }
+    validates :username, uniqueness: { case_sensitive: false }, if: :username_changed?
+    validates :email, length: { maximum: 100 }
+    validates :email, uniqueness: { case_sensitive: false }, if: :email_changed?
+    validates :password, length: { minimum: 8 }, if: :require_password?
+    validates :password_confirmation, length: { minimum: 8 }, if: :require_password?
   end
 
   has_attached_file :photo,

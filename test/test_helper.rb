@@ -3,14 +3,16 @@ ENV['RAILS_ENV'] = 'test'
 require File.expand_path('../../config/environment', __FILE__)
 require 'rails/test_help'
 require 'authlogic/test_case'
+# Authlogic 5 no longer mixes Authlogic::TestCase into the test case classes automatically
+
 require 'i18n'
 require 'mocha/minitest'
 require 'webmock/minitest'
 # require 'support/billy'
 
 require "minitest/reporters"
-MiniTest::Reporters.use! [MiniTest::Reporters::ProgressReporter.new,
-                          MiniTest::Reporters::JUnitReporter.new]
+Minitest::Reporters.use! [Minitest::Reporters::ProgressReporter.new,
+                          Minitest::Reporters::JUnitReporter.new]
 
 class ActiveSupport::TestCase
   # Setup all fixtures in test/fixtures/*.(yml|csv) for all tests in alphabetical order.
@@ -27,6 +29,7 @@ class ActiveSupport::TestCase
   set_fixture_class node_revisions: Revision
 
   fixtures :all
+  include Authlogic::TestCase
 
   # Add more helper methods to be used by all tests here...
 
